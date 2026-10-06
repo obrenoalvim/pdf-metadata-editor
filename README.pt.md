@@ -1,30 +1,48 @@
-[English](README.md) | Português
+<div align="center">
+
+<img src="app/icon.png" alt="Logo do PDF Metadata Editor" width="120" height="120">
 
 # PDF Metadata Editor
 
-[![CI](https://github.com/obrenoalvim/pdf-metadata-editor/actions/workflows/ci.yml/badge.svg)](https://github.com/obrenoalvim/pdf-metadata-editor/actions/workflows/ci.yml) [![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](LICENSE)
+**Edite título, autor e outros detalhes de um PDF direto no navegador.**<br>
+Sem upload, sem servidor: seu arquivo nunca sai da sua máquina.
 
-Um editor de metadados de PDF moderno e 100% client-side, construído com Next.js. Edite os metadados do PDF direto no navegador, sem fazer upload dos arquivos pra nenhum servidor — foco total em privacidade.
+[![Demo ao vivo](https://img.shields.io/badge/Demo_ao_vivo-abrir-4D8DF7?style=for-the-badge&logo=vercel&logoColor=white)](https://pdf-metadata-editor-theta.vercel.app)
+
+[![CI](https://github.com/obrenoalvim/pdf-metadata-editor/actions/workflows/ci.yml/badge.svg)](https://github.com/obrenoalvim/pdf-metadata-editor/actions/workflows/ci.yml)
+[![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](LICENSE)
+[![GitHub stars](https://img.shields.io/github/stars/obrenoalvim/pdf-metadata-editor?style=flat&logo=github&color=4d8df7)](https://github.com/obrenoalvim/pdf-metadata-editor/stargazers)
+[![100% client-side](https://img.shields.io/badge/privacidade-100%25_client--side-34d399)](#privacidade-e-segurança)
+
+[English](README.md) · **Português**
+
+[Funcionalidades](#funcionalidades) · [Como começar](#como-começar) · [Uso](#uso) · [Limitações conhecidas](#limitações-conhecidas) · [Perguntas frequentes](#perguntas-frequentes)
+
+</div>
+
+---
+
+Um editor de metadados de PDF moderno e 100% client-side, construído com Next.js. Edite os metadados do PDF direto no navegador, sem fazer upload dos arquivos pra nenhum servidor. Foco total em privacidade.
 
 ## Funcionalidades
 
-- **Processamento 100% client-side** — todas as operações de PDF acontecem no navegador. Sem upload, sem processamento no servidor.
-- **Suporte completo a metadados** — edite Título, Autor, Assunto, Palavras-chave, Criador, Produtor, Data de Criação e Data de Modificação.
-- **Internacionalização** — suporte nativo a inglês e português (Brasil), com a escolha de idioma salva.
-- **Tema escuro** — tema escuro moderno, otimizado para uso prolongado.
-- **Arrastar e soltar** — upload de arquivo fácil, com suporte a drag-and-drop.
-- **Design responsivo** — funciona bem em celular, tablet e desktop.
-- **Type-safe** — construído com TypeScript para mais confiabilidade.
+- **Processamento 100% client-side**: todas as operações de PDF acontecem no navegador. Sem upload, sem processamento no servidor.
+- **Suporte completo a metadados**: edite Título, Autor, Assunto, Palavras-chave, Criador, Produtor, Data de Criação e Data de Modificação.
+- **Internacionalização**: suporte nativo a inglês e português (Brasil), com a escolha de idioma salva.
+- **Tema escuro**: tema escuro moderno, otimizado para uso prolongado.
+- **Arrastar e soltar**: upload de arquivo fácil, com suporte a drag-and-drop.
+- **Design responsivo**: funciona bem em celular, tablet e desktop.
+- **Type-safe**: construído com TypeScript para mais confiabilidade.
 
 ## Tecnologias
 
-- **Next.js 15** — framework React com App Router
-- **TypeScript** — desenvolvimento com tipagem
-- **pdf-lib** — manipulação de PDF no client-side
-- **Tailwind CSS** — framework CSS utility-first
-- **shadcn/ui** — componentes React de alta qualidade
-- **Lucide Icons** — ícones bonitos e consistentes
-- **Sonner** — notificações toast
+- **Next.js 15**: framework React com App Router
+- **TypeScript**: desenvolvimento com tipagem
+- **pdf-lib**: manipulação de PDF no client-side
+- **Tailwind CSS**: framework CSS utility-first
+- **shadcn/ui**: componentes React de alta qualidade
+- **Lucide Icons**: ícones bonitos e consistentes
+- **Sonner**: notificações toast
 
 ## Como começar
 
@@ -55,19 +73,19 @@ npm run dev
 
 ## Uso
 
-1. **Faça upload de um PDF** — arraste e solte um arquivo PDF na área designada, ou clique para escolher um arquivo.
-2. **Veja os metadados existentes** — o formulário é preenchido automaticamente com os metadados atuais do PDF.
-3. **Edite os campos** — modifique qualquer um dos campos de metadados conforme necessário:
-   - **Título** — título do documento
-   - **Autor** — autor do documento
-   - **Assunto** — assunto/descrição do documento
-   - **Palavras-chave** — palavras-chave separadas por vírgula, para facilitar buscas
-   - **Criador** — aplicação que criou o documento original
-   - **Produtor** — aplicação que produziu o PDF
-   - **Data de Criação** — quando o documento foi criado
-   - **Data de Modificação** — quando o documento foi modificado pela última vez
-4. **Aplicar e baixar** — clique em "Aplicar e Baixar" para gerar e baixar o PDF com os metadados atualizados.
-5. **Limpar campos** — use "Limpar Todos os Campos" para resetar todos os campos de metadados.
+1. **Faça upload de um PDF**: arraste e solte um arquivo PDF na área designada, ou clique para escolher um arquivo.
+2. **Veja os metadados existentes**: o formulário é preenchido automaticamente com os metadados atuais do PDF.
+3. **Edite os campos**: modifique qualquer um dos campos de metadados conforme necessário:
+   - **Título**: título do documento
+   - **Autor**: autor do documento
+   - **Assunto**: assunto/descrição do documento
+   - **Palavras-chave**: palavras-chave separadas por vírgula, para facilitar buscas
+   - **Criador**: aplicação que criou o documento original
+   - **Produtor**: aplicação que produziu o PDF
+   - **Data de Criação**: quando o documento foi criado
+   - **Data de Modificação**: quando o documento foi modificado pela última vez
+4. **Aplicar e baixar**: clique em "Aplicar e Baixar" para gerar e baixar o PDF com os metadados atualizados.
+5. **Limpar campos**: use "Limpar Todos os Campos" para resetar todos os campos de metadados.
 
 ### Suporte a idiomas
 
@@ -112,10 +130,10 @@ A forma mais fácil de fazer deploy é usando a [Vercel](https://vercel.com):
 
 Esta aplicação pode ser hospedada em qualquer plataforma com suporte a Next.js:
 
-- **Netlify** — use o comando `npm run build`
-- **GitHub Pages** — configure o export estático em `next.config.js`
-- **Docker** — use o exemplo oficial de Docker do Next.js
-- **Self-hosted** — rode `npm run build && npm run start`
+- **Netlify**: use o comando `npm run build`
+- **GitHub Pages**: configure o export estático em `next.config.js`
+- **Docker**: use o exemplo oficial de Docker do Next.js
+- **Self-hosted**: rode `npm run build && npm run start`
 
 ## Estrutura do projeto
 
@@ -144,11 +162,11 @@ Esta aplicação pode ser hospedada em qualquer plataforma com suporte a Next.js
 
 ### Versão atual
 
-- **PDFs criptografados** — não é possível editar metadados de PDFs protegidos por senha ou criptografados
-- **Processamento de um arquivo por vez** — apenas um PDF pode ser processado por vez
-- **Arquivos grandes** — PDFs muito grandes (>100MB) podem causar problemas de performance no navegador
-- **Metadados XMP** — metadados XMP avançados não são suportados atualmente
-- **Memória do navegador** — limitado pela memória disponível no navegador para processamento
+- **PDFs criptografados**: não é possível editar metadados de PDFs protegidos por senha ou criptografados
+- **Processamento de um arquivo por vez**: apenas um PDF pode ser processado por vez
+- **Arquivos grandes**: PDFs muito grandes (>100MB) podem causar problemas de performance no navegador
+- **Metadados XMP**: metadados XMP avançados não são suportados atualmente
+- **Memória do navegador**: limitado pela memória disponível no navegador para processamento
 
 ### Compatibilidade de navegadores
 
@@ -185,10 +203,10 @@ Este projeto é open source e distribuído sob a licença MIT.
 
 ## Privacidade e segurança
 
-- **Sem coleta de dados** — esta aplicação não coleta, armazena ou transmite nenhum dado
-- **Somente client-side** — todo o processamento do PDF acontece localmente no navegador
-- **Sem analytics** — nenhum rastreamento ou analytics é implementado
-- **Open source** — código-fonte completo disponível para revisão
+- **Sem coleta de dados**: esta aplicação não coleta, armazena ou transmite nenhum dado
+- **Somente client-side**: todo o processamento do PDF acontece localmente no navegador
+- **Sem analytics**: nenhum rastreamento ou analytics é implementado
+- **Open source**: código-fonte completo disponível para revisão
 
 ## Suporte
 
@@ -200,7 +218,39 @@ Se encontrar algum problema ou tiver dúvidas:
 
 ## Agradecimentos
 
-- [pdf-lib](https://pdf-lib.js.org/) — excelente biblioteca de manipulação de PDF
-- [shadcn/ui](https://ui.shadcn.com/) — biblioteca de componentes bonita
-- [Lucide Icons](https://lucide.dev/) — conjunto de ícones limpo e consistente
-- [Pexels](https://pexels.com/) — fotografia de banco de imagens usada neste README
+- [pdf-lib](https://pdf-lib.js.org/): excelente biblioteca de manipulação de PDF
+- [shadcn/ui](https://ui.shadcn.com/): biblioteca de componentes bonita
+- [Lucide Icons](https://lucide.dev/): conjunto de ícones limpo e consistente
+- [Pexels](https://pexels.com/): fotografia de banco de imagens usada neste README
+
+---
+
+## Perguntas frequentes
+
+**Meu PDF é enviado para algum lugar?**
+Não. Todo o processamento do PDF acontece localmente no seu navegador com o pdf-lib. O app não coleta, não armazena e não transmite nada.
+
+**Quais campos posso editar?**
+Título, Autor, Assunto, Palavras-chave, Criador, Produtor, Data de criação e Data de modificação.
+
+**Por que não consigo editar meu arquivo?**
+PDFs criptografados e protegidos por senha não são suportados. Metadados XMP avançados também não.
+
+**Dá pra editar vários PDFs de uma vez?**
+Ainda não. O editor processa um PDF por vez.
+
+## Mais ferramentas web do mesmo autor
+
+- [**diff-viewer**](https://github.com/obrenoalvim/diff-viewer): compare dois textos e veja o que mudou, no navegador.
+- [**custom-cpf**](https://github.com/obrenoalvim/custom-cpf): gere e valide CPFs brasileiros no navegador.
+- [**linkedin-insights**](https://github.com/obrenoalvim/linkedin-insights): transforme a exportação de analytics do LinkedIn num dashboard.
+
+---
+
+<div align="center">
+
+Se isso te poupou de subir um PDF num site qualquer, uma ⭐ ajuda outras pessoas a encontrá-lo.
+
+<sub>**Tópicos:** pdf · pdf-metadata · metadata-editor · pdf-editor · pdf-lib · client-side · privacy · nextjs · react · typescript · tailwindcss</sub>
+
+</div>
