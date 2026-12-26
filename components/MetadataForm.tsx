@@ -1,5 +1,6 @@
 'use client';
 
+import { useState } from 'react';
 import { useI18n } from '@/lib/i18n-context';
 import { PDFMetadata } from '@/lib/pdf';
 import { dateToDatetimeLocal, datetimeLocalToDate } from '@/lib/dates';
@@ -18,6 +19,8 @@ interface MetadataFormProps {
   disabled: boolean;
 }
 
+const parseKeywords = (text: string) => text.split(',').map((k) => k.trim()).filter((k) => k);
+
 export function MetadataForm({
   metadata,
   onMetadataChange,
@@ -26,12 +29,15 @@ export function MetadataForm({
   disabled,
 }: MetadataFormProps) {
   const { t } = useI18n();
+  const [keywordsText, setKeywordsText] = useState('');
+  const keywords = metadata.keywords.join(', ');
 
   const handleFieldChange = (field: keyof PDFMetadata, value: string) => {
     if (field === 'keywords') {
+      setKeywordsText(value);
       onMetadataChange({
         ...metadata,
-        keywords: value.split(',').map((k) => k.trim()).filter((k) => k),
+        keywords: parseKeywords(value),
       });
     } else if (field === 'creationDate') {
       onMetadataChange({
@@ -148,7 +154,7 @@ export function MetadataForm({
           </Label>
           <Textarea
             id="keywords"
-            value={metadata.keywords.join(', ')}
+            value={parseKeywords(keywordsText).join(', ') === keywords ? keywordsText : keywords}
             onChange={(e) => handleFieldChange('keywords', e.target.value)}
             placeholder={t.form.fields.keywordsPlaceholder}
             className="border-gray-700 bg-gray-800 text-white"

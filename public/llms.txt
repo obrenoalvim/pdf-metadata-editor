@@ -4,7 +4,7 @@
 
 ## What it does
 
-PDF Metadata Editor lets you open a PDF and edit its metadata fields — title, author, subject, keywords, creator, producer, creation date, and modification date — then download the updated file. Nothing is uploaded to a server; all processing happens locally in the browser via `pdf-lib`.
+PDF Metadata Editor lets you open a PDF and edit its metadata fields (title, author, subject, keywords, creator, producer, creation date, and modification date), then download the updated file. Nothing is uploaded to a server; all processing happens locally in the browser via `pdf-lib`.
 
 ## Key features
 
@@ -19,7 +19,7 @@ PDF Metadata Editor lets you open a PDF and edit its metadata fields — title, 
 - Cleaning or correcting metadata on a PDF before sharing or publishing it
 - Adding proper title/author/keywords to improve a PDF's discoverability
 - Removing identifying creator/producer info before distributing a document
-- Batch-preparing document metadata for archival or compliance purposes
+- Preparing document metadata for archival or compliance purposes
 
 ## Limitations
 
@@ -33,4 +33,5 @@ Built with Next.js (App Router), TypeScript, Tailwind CSS, and `pdf-lib` for cli
 
 ## Links
 
-- Source: https://github.com/obrenoalvim/pdf-metadata-editor
+- [App](https://pdf-metadata-editor-theta.vercel.app/): open a PDF and edit its metadata
+- [Source code](https://github.com/obrenoalvim/pdf-metadata-editor): repository and docs

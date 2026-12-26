@@ -11,12 +11,12 @@ const siteUrl =
 
 const siteDescription =
   'Edit PDF metadata (title, author, subject, keywords, creator, dates) directly in your browser. ' +
-  '100% client-side — no uploads, no server processing, no data collection. Free and open source.';
+  '100% client-side: no uploads, no server processing, no data collection. Free and open source.';
 
 export const metadata: Metadata = {
   metadataBase: new URL(siteUrl),
   title: {
-    default: 'PDF Metadata Editor — Edit PDF Metadata Online Free',
+    default: 'PDF Metadata Editor: Edit PDF Metadata Online Free',
     template: '%s | PDF Metadata Editor',
   },
   description: siteDescription,
@@ -43,12 +43,12 @@ export const metadata: Metadata = {
     locale: 'en_US',
     url: siteUrl,
     siteName: 'PDF Metadata Editor',
-    title: 'PDF Metadata Editor — Edit PDF Metadata Online Free',
+    title: 'PDF Metadata Editor: Edit PDF Metadata Online Free',
     description: siteDescription,
   },
   twitter: {
     card: 'summary_large_image',
-    title: 'PDF Metadata Editor — Edit PDF Metadata Online Free',
+    title: 'PDF Metadata Editor: Edit PDF Metadata Online Free',
     description: siteDescription,
     creator: '@obrenoalvim',
   },
@@ -77,7 +77,7 @@ const jsonLd = {
   featureList: [
     'Edit PDF title, author, subject, keywords',
     'Edit creator, producer, creation and modification dates',
-    '100% client-side processing — no uploads',
+    '100% client-side processing, no uploads',
     'Drag and drop file upload',
     'English and Portuguese (Brazil) support',
   ],

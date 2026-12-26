@@ -26,15 +26,12 @@ export default function Home() {
   const handleFileSelect = useCallback(
     async (file: File) => {
       try {
-        setPdfFile(file);
-
         const buffer = await file.arrayBuffer();
-        setPdfBuffer(buffer);
-
         const meta = await loadPdfAndExtractMeta(buffer);
-        setMetadata(meta);
 
-        toast.success(t.messages.success);
+        setPdfFile(file);
+        setPdfBuffer(buffer);
+        setMetadata(meta);
       } catch (error) {
         if (error instanceof Error && error.message === 'ENCRYPTED') {
           toast.error(t.messages.errorEncrypted);

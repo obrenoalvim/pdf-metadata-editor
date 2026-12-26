@@ -23,24 +23,22 @@ const I18nContext = createContext<I18nContextType | undefined>(undefined);
 
 export function I18nProvider({ children }: { children: ReactNode }) {
   const [locale, setLocaleState] = useState<Locale>('en');
-  const [mounted, setMounted] = useState(false);
 
   useEffect(() => {
     const savedLocale = localStorage.getItem('locale') as Locale | null;
     if (savedLocale && (savedLocale === 'en' || savedLocale === 'pt')) {
       setLocaleState(savedLocale);
     }
-    setMounted(true);
   }, []);
+
+  useEffect(() => {
+    document.documentElement.lang = locale === 'pt' ? 'pt-BR' : 'en';
+  }, [locale]);
 
   const setLocale = (newLocale: Locale) => {
     setLocaleState(newLocale);
     localStorage.setItem('locale', newLocale);
   };
-
-  if (!mounted) {
-    return null;
-  }
 
   return (
     <I18nContext.Provider value={{ locale, t: translations[locale], setLocale }}>

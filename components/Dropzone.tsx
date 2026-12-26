@@ -64,6 +64,7 @@ export function Dropzone({ onFileSelect, fileName }: DropzoneProps) {
           toast.error(t.messages.errorReading);
         }
       }
+      e.target.value = '';
     },
     [onFileSelect, t]
   );
@@ -80,10 +81,10 @@ export function Dropzone({ onFileSelect, fileName }: DropzoneProps) {
       onDragOver={handleDrag}
       onDrop={handleDrop}
     >
-      <label className="flex cursor-pointer flex-col items-center justify-center px-6 py-10">
+      <label className="flex cursor-pointer flex-col items-center justify-center rounded-lg px-6 py-10 focus-within:ring-2 focus-within:ring-blue-500">
         <input
           type="file"
-          className="hidden"
+          className="sr-only"
           accept=".pdf,application/pdf"
           onChange={handleFileInput}
         />
@@ -102,7 +103,7 @@ export function Dropzone({ onFileSelect, fileName }: DropzoneProps) {
             <p className="mb-2 text-sm font-medium text-gray-200">
               {t.dropzone.description}
             </p>
-            <p className="text-xs text-gray-500">{t.dropzone.acceptedTypes}</p>
+            <p className="text-xs text-gray-400">{t.dropzone.acceptedTypes}</p>
           </>
         )}
       </label>
