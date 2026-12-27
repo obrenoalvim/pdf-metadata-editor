@@ -165,7 +165,7 @@ This application can be deployed to any platform that supports Next.js:
 - **Encrypted PDFs**: Cannot edit metadata for password-protected or encrypted PDFs
 - **Single File Processing**: Only one PDF can be processed at a time
 - **Large Files**: Very large PDFs (>100MB) may cause performance issues in the browser
-- **XMP Metadata**: Advanced XMP metadata is not currently supported
+- **XMP Metadata**: XMP is read to fill in missing fields and removed from the downloaded file, so a PDF/A file no longer declares itself as PDF/A. Editing XMP is not supported
 - **Browser Memory**: Limited by browser's available memory for processing
 
 ### Browser Compatibility
@@ -234,7 +234,10 @@ No. All PDF processing happens locally in your browser with pdf-lib. The app col
 Title, Author, Subject, Keywords, Creator, Producer, Creation Date and Modification Date.
 
 **Why can't I edit my file?**
-Encrypted and password-protected PDFs are not supported. Advanced XMP metadata is not supported either.
+Encrypted and password-protected PDFs are not supported.
+
+**What happens to XMP metadata?**
+It is read to fill in fields the PDF is missing and removed from the downloaded file. Because of that, a PDF/A file no longer declares itself as PDF/A. Editing XMP is not supported.
 
 **Can I edit several PDFs at once?**
 Not yet. The editor processes one PDF at a time.

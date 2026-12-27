@@ -14,6 +14,7 @@
   },
   "form": {
     "title": "Campos de Metadados",
+    "xmpNotice": "Este PDF também guarda metadados em outro lugar (XMP). O arquivo baixado fica só com os campos acima.",
     "fields": {
       "title": "Título",
       "author": "Autor",

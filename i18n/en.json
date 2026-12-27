@@ -14,6 +14,7 @@
   },
   "form": {
     "title": "Metadata Fields",
+    "xmpNotice": "This PDF also stores metadata in a second place (XMP). The downloaded file keeps only the fields above.",
     "fields": {
       "title": "Title",
       "author": "Author",

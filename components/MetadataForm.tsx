@@ -17,6 +17,7 @@ interface MetadataFormProps {
   onApplyAndDownload: () => void;
   onClear: () => void;
   disabled: boolean;
+  hasXmp: boolean;
 }
 
 const parseKeywords = (text: string) => text.split(',').map((k) => k.trim()).filter((k) => k);
@@ -27,6 +28,7 @@ export function MetadataForm({
   onApplyAndDownload,
   onClear,
   disabled,
+  hasXmp,
 }: MetadataFormProps) {
   const { t } = useI18n();
   const [keywordsText, setKeywordsText] = useState('');
@@ -163,11 +165,13 @@ export function MetadataForm({
         </div>
       </div>
 
+      {hasXmp && <p className="mt-6 text-sm text-amber-300">{t.form.xmpNotice}</p>}
+
       <div className="mt-6 flex flex-wrap gap-3">
         <Button
           onClick={onApplyAndDownload}
           disabled={disabled}
-          className="flex-1 gap-2 bg-blue-600 hover:bg-blue-700 sm:flex-initial"
+          className="flex-1 gap-2 bg-blue-600 text-white hover:bg-blue-700 sm:flex-initial"
         >
           <Download className="h-4 w-4" />
           {t.form.buttons.applyAndDownload}

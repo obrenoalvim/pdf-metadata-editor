@@ -23,15 +23,18 @@ export default function Home() {
     modDate: null,
   });
 
+  const [hasXmp, setHasXmp] = useState(false);
+
   const handleFileSelect = useCallback(
     async (file: File) => {
       try {
         const buffer = await file.arrayBuffer();
-        const meta = await loadPdfAndExtractMeta(buffer);
+        const { hasXmp, ...meta } = await loadPdfAndExtractMeta(buffer);
 
         setPdfFile(file);
         setPdfBuffer(buffer);
         setMetadata(meta);
+        setHasXmp(hasXmp);
       } catch (error) {
         if (error instanceof Error && error.message === 'ENCRYPTED') {
           toast.error(t.messages.errorEncrypted);
@@ -110,6 +113,7 @@ export default function Home() {
             onApplyAndDownload={handleApplyAndDownload}
             onClear={handleClear}
             disabled={!pdfFile}
+            hasXmp={hasXmp}
           />
         </div>
       </main>
