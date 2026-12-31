@@ -18,6 +18,8 @@ Sem upload, sem servidor: seu arquivo nunca sai da sua máquina.
 
 [Funcionalidades](#funcionalidades) · [Como começar](#como-começar) · [Uso](#uso) · [Limitações conhecidas](#limitações-conhecidas) · [Perguntas frequentes](#perguntas-frequentes)
 
+<img src=".github/social-preview.png" alt="pdf-metadata-editor: Edit PDF metadata. Upload nothing." width="860">
+
 </div>
 
 ---
