@@ -4,21 +4,7 @@
 
 ## Pending
 
-### Add a test suite for lib/pdf.ts and lib/dates.ts
-- **Category:** Test
-- **What:** No test runner is configured (no vitest/jest, no `test` script). `lib/pdf.ts` (metadata read/write round-trip, encryption detection) and `lib/dates.ts` (datetime-local conversions) are the app's core logic and have zero automated coverage.
-- **Where:** `lib/pdf.ts`, `lib/dates.ts`, new `package.json` devDependency + script
-- **Why:** These are pure functions ideal for unit testing; a regression here (e.g. the keyword-encoding bug just fixed) would otherwise only surface as silent metadata corruption in a downloaded file.
-- **Risk:** Low risk to app code, but adds a new devDependency (vitest recommended) and CI step, which is out of scope for a same-pass safe change.
-- **Effort:** Medium
-
-### File-type validation relies solely on `file.type` MIME sniffing
-- **Category:** Bug
-- **What:** `Dropzone.tsx` only accepts a file if the browser-reported `file.type === 'application/pdf'`. Some OS/browser combinations report an empty or generic MIME type for local files (e.g. certain Windows file associations), which would silently reject a genuine PDF even though the `<input accept=".pdf,application/pdf">` let the user pick it.
-- **Where:** `components/Dropzone.tsx` (`handleDrop`, `handleFileInput`)
-- **Why:** Not confirmed reproducible in this session (needs cross-browser/OS testing), so not applied as a direct fix; a defensive fallback (also accept files with a `.pdf` extension when `file.type` is empty) would need testing to avoid weakening validation.
-- **Risk:** Low, but a same-session guess at OS-specific behavior isn't safe to ship untested.
-- **Effort:** Low
+None currently.
 
 ## Applied (2026-09-12)
 - Fixed `lib/pdf.ts`: `PDFDocument.load()` defaults to pdf-lib's `updateMetadata: true`, which unconditionally overwrites `Producer` to `"pdf-lib (...)"` and `ModificationDate` to "now" as soon as any PDF is loaded — meaning the app was misreporting those two fields for every PDF opened, before any edit. Passed `updateMetadata: false` at both load call sites.

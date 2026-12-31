@@ -1,6 +1,6 @@
 'use client';
 
-import { useCallback, useState } from 'react';
+import { useCallback, useEffect, useState } from 'react';
 import { Upload, FileCheck } from 'lucide-react';
 import { toast } from 'sonner';
 import { useI18n } from '@/lib/i18n-context';
@@ -11,9 +11,28 @@ interface DropzoneProps {
   fileName?: string;
 }
 
+const isPdf = (file: File) =>
+  file.type === 'application/pdf' ||
+  (['', 'application/octet-stream'].includes(file.type) &&
+    file.name.toLowerCase().endsWith('.pdf'));
+
 export function Dropzone({ onFileSelect, fileName }: DropzoneProps) {
   const { t } = useI18n();
   const [isDragging, setIsDragging] = useState(false);
+
+  useEffect(() => {
+    const blockFileNavigation = (e: DragEvent) => {
+      if (e.dataTransfer?.types.includes('Files')) {
+        e.preventDefault();
+      }
+    };
+    window.addEventListener('dragover', blockFileNavigation);
+    window.addEventListener('drop', blockFileNavigation);
+    return () => {
+      window.removeEventListener('dragover', blockFileNavigation);
+      window.removeEventListener('drop', blockFileNavigation);
+    };
+  }, []);
 
   const handleDrag = useCallback((e: React.DragEvent) => {
     e.preventDefault();
@@ -43,7 +62,7 @@ export function Dropzone({ onFileSelect, fileName }: DropzoneProps) {
       const files = e.dataTransfer.files;
       if (files && files.length > 0) {
         const file = files[0];
-        if (file.type === 'application/pdf') {
+        if (isPdf(file)) {
           onFileSelect(file);
         } else {
           toast.error(t.messages.errorReading);
@@ -58,7 +77,7 @@ export function Dropzone({ onFileSelect, fileName }: DropzoneProps) {
       const files = e.target.files;
       if (files && files.length > 0) {
         const file = files[0];
-        if (file.type === 'application/pdf') {
+        if (isPdf(file)) {
           onFileSelect(file);
         } else {
           toast.error(t.messages.errorReading);

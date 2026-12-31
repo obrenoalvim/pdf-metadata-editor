@@ -165,7 +165,7 @@ Esta aplicação pode ser hospedada em qualquer plataforma com suporte a Next.js
 - **PDFs criptografados**: não é possível editar metadados de PDFs protegidos por senha ou criptografados
 - **Processamento de um arquivo por vez**: apenas um PDF pode ser processado por vez
 - **Arquivos grandes**: PDFs muito grandes (>100MB) podem causar problemas de performance no navegador
-- **Metadados XMP**: metadados XMP avançados não são suportados atualmente
+- **Metadados XMP**: o XMP é lido para preencher os campos que faltam e removido do arquivo baixado, por isso um PDF/A deixa de declarar que é PDF/A. A edição de XMP não é suportada
 - **Memória do navegador**: limitado pela memória disponível no navegador para processamento
 
 ### Compatibilidade de navegadores
@@ -234,7 +234,10 @@ Não. Todo o processamento do PDF acontece localmente no seu navegador com o pdf
 Título, Autor, Assunto, Palavras-chave, Criador, Produtor, Data de criação e Data de modificação.
 
 **Por que não consigo editar meu arquivo?**
-PDFs criptografados e protegidos por senha não são suportados. Metadados XMP avançados também não.
+PDFs criptografados e protegidos por senha não são suportados.
+
+**O que acontece com os metadados XMP?**
+Eles são lidos para preencher os campos que faltam no PDF e removidos do arquivo baixado. Por isso, um PDF/A deixa de declarar que é PDF/A. A edição de XMP não é suportada.
 
 **Dá pra editar vários PDFs de uma vez?**
 Ainda não. O editor processa um PDF por vez.
