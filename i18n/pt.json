@@ -36,6 +36,7 @@
     "error": "Erro ao processar PDF",
     "errorEncrypted": "Este PDF está criptografado ou protegido. Não é possível editar metadados.",
     "errorReading": "Erro ao ler arquivo PDF. Certifique-se de que é um PDF válido.",
+    "errorLoading": "Não foi possível carregar o leitor de PDF. Confira a conexão e recarregue a página.",
     "errorWriting": "Erro ao gravar metadados no PDF.",
     "noPdfLoaded": "Por favor, carregue um arquivo PDF primeiro"
   }

@@ -2,7 +2,7 @@
 
 import { useState } from 'react';
 import { useI18n } from '@/lib/i18n-context';
-import { PDFMetadata } from '@/lib/pdf';
+import type { PDFMetadata } from '@/lib/pdf';
 import { dateToDatetimeLocal, datetimeLocalToDate } from '@/lib/dates';
 import { Button } from '@/components/ui/button';
 import { Input } from '@/components/ui/input';

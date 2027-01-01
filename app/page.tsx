@@ -1,15 +1,16 @@
 'use client';
 
-import { useState, useCallback } from 'react';
+import { useState, useCallback, useEffect, useRef } from 'react';
 import { useI18n } from '@/lib/i18n-context';
 import { Header } from '@/components/Header';
 import { Dropzone } from '@/components/Dropzone';
 import { MetadataForm } from '@/components/MetadataForm';
-import { loadPdfAndExtractMeta, applyMetadata, PDFMetadata } from '@/lib/pdf';
+import type { PDFMetadata } from '@/lib/pdf';
 import { toast } from 'sonner';
 
 export default function Home() {
   const { t } = useI18n();
+  const fileRequestId = useRef(0);
   const [pdfFile, setPdfFile] = useState<File | null>(null);
   const [pdfBuffer, setPdfBuffer] = useState<ArrayBuffer | null>(null);
   const [metadata, setMetadata] = useState<PDFMetadata>({
@@ -25,17 +26,46 @@ export default function Home() {
 
   const [hasXmp, setHasXmp] = useState(false);
 
+  useEffect(() => {
+    if ((navigator as Navigator & { connection?: { saveData?: boolean } }).connection?.saveData) {
+      return;
+    }
+    const preload = () => {
+      import('@/lib/pdf').catch(() => {});
+    };
+    if (typeof requestIdleCallback === 'function') {
+      const id = requestIdleCallback(preload);
+      return () => cancelIdleCallback(id);
+    }
+    const id = setTimeout(preload, 1500);
+    return () => clearTimeout(id);
+  }, []);
+
   const handleFileSelect = useCallback(
     async (file: File) => {
+      const requestId = ++fileRequestId.current;
+      let pdf: typeof import('@/lib/pdf');
+      try {
+        pdf = await import('@/lib/pdf');
+      } catch (error) {
+        if (requestId === fileRequestId.current) {
+          toast.error(t.messages.errorLoading);
+        }
+        console.error('Error loading PDF reader:', error);
+        return;
+      }
+
       try {
         const buffer = await file.arrayBuffer();
-        const { hasXmp, ...meta } = await loadPdfAndExtractMeta(buffer);
+        const { hasXmp, ...meta } = await pdf.loadPdfAndExtractMeta(buffer);
+        if (requestId !== fileRequestId.current) return;
 
         setPdfFile(file);
         setPdfBuffer(buffer);
         setMetadata(meta);
         setHasXmp(hasXmp);
       } catch (error) {
+        if (requestId !== fileRequestId.current) return;
         if (error instanceof Error && error.message === 'ENCRYPTED') {
           toast.error(t.messages.errorEncrypted);
         } else {
@@ -53,8 +83,17 @@ export default function Home() {
       return;
     }
 
+    let pdf: typeof import('@/lib/pdf');
     try {
-      const updatedPdfBytes = await applyMetadata(pdfBuffer, metadata);
+      pdf = await import('@/lib/pdf');
+    } catch (error) {
+      toast.error(t.messages.errorLoading);
+      console.error('Error loading PDF reader:', error);
+      return;
+    }
+
+    try {
+      const updatedPdfBytes = await pdf.applyMetadata(pdfBuffer, metadata);
 
       const blob = new Blob([updatedPdfBytes as BlobPart], { type: 'application/pdf' });
       const url = URL.createObjectURL(blob);
