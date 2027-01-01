@@ -36,6 +36,7 @@
     "error": "Error processing PDF",
     "errorEncrypted": "This PDF is encrypted or protected. Cannot edit metadata.",
     "errorReading": "Error reading PDF file. Please ensure it's a valid PDF.",
+    "errorLoading": "Could not load the PDF reader. Check your connection and reload the page.",
     "errorWriting": "Error writing metadata to PDF.",
     "noPdfLoaded": "Please load a PDF file first"
   }
