@@ -18,6 +18,7 @@ interface MetadataFormProps {
   onClear: () => void;
   disabled: boolean;
   hasXmp: boolean;
+  hasSignature: boolean;
 }
 
 const parseKeywords = (text: string) => text.split(',').map((k) => k.trim()).filter((k) => k);
@@ -29,6 +30,7 @@ export function MetadataForm({
   onClear,
   disabled,
   hasXmp,
+  hasSignature,
 }: MetadataFormProps) {
   const { t } = useI18n();
   const [keywordsText, setKeywordsText] = useState('');
@@ -165,7 +167,10 @@ export function MetadataForm({
         </div>
       </div>
 
-      {hasXmp && <p className="mt-6 text-sm text-amber-300">{t.form.xmpNotice}</p>}
+      <div role="status">
+        {hasSignature && <p className="mt-6 text-sm text-amber-300">{t.form.signatureNotice}</p>}
+        {hasXmp && <p className="mt-6 text-sm text-amber-300">{t.form.xmpNotice}</p>}
+      </div>
 
       <div className="mt-6 flex flex-wrap gap-3">
         <Button

@@ -6,6 +6,10 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 
 ## [Unreleased]
 
+### Added
+
+- A notice appears when the PDF is digitally signed, since the downloaded copy loses the signature's validity.
+
 ### Fixed
 
 - Commas can be typed in the keywords field, so adding more than one keyword works.

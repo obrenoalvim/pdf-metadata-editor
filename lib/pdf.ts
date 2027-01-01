@@ -69,9 +69,44 @@ function readXmp(stream: PDFObject | undefined) {
   }
 }
 
+function hasSignedField(context: PDFContext, acroForm: PDFDict): boolean {
+  const seen = new Set<PDFDict>();
+  const pending: { node: PDFObject | undefined; inheritedType?: PDFObject }[] = [];
+  const fields = acroForm.lookup(PDFName.of('Fields'));
+  if (fields instanceof PDFArray) fields.asArray().forEach(node => pending.push({ node }));
+
+  for (let entry = pending.pop(); entry; entry = pending.pop()) {
+    const field = context.lookup(entry.node);
+    if (!(field instanceof PDFDict) || seen.has(field)) continue;
+    seen.add(field);
+
+    const type = field.lookup(PDFName.of('FT')) ?? entry.inheritedType;
+    if (type === PDFName.of('Sig') && field.lookup(PDFName.of('V')) instanceof PDFDict) {
+      return true;
+    }
+    const kids = field.lookup(PDFName.of('Kids'));
+    if (kids instanceof PDFArray) {
+      kids.asArray().forEach(node => pending.push({ node, inheritedType: type }));
+    }
+  }
+  return false;
+}
+
+function detectSignature(pdfDoc: PDFDocument): boolean {
+  const perms = pdfDoc.catalog.lookup(PDFName.of('Perms'));
+  if (
+    perms instanceof PDFDict &&
+    ['DocMDP', 'UR3'].some(key => perms.lookup(PDFName.of(key)) instanceof PDFDict)
+  ) {
+    return true;
+  }
+  const acroForm = pdfDoc.catalog.lookup(PDFName.of('AcroForm'));
+  return acroForm instanceof PDFDict && hasSignedField(pdfDoc.context, acroForm);
+}
+
 export async function loadPdfAndExtractMeta(
   arrayBuffer: ArrayBuffer
-): Promise<PDFMetadata & { hasXmp: boolean }> {
+): Promise<PDFMetadata & { hasXmp: boolean; hasSignature: boolean }> {
   try {
     // updateMetadata defaults to true in pdf-lib, which unconditionally
     // overwrites Producer to "pdf-lib (...)" and ModDate to now as soon as
@@ -117,6 +152,7 @@ export async function loadPdfAndExtractMeta(
       creationDate,
       modDate,
       hasXmp: isXmpStream(xmpStream),
+      hasSignature: detectSignature(pdfDoc),
     };
   } catch (error) {
     if (error instanceof Error && error.message.includes('encrypted')) {
