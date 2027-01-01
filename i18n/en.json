@@ -14,6 +14,7 @@
   },
   "form": {
     "title": "Metadata Fields",
+    "signatureNotice": "This PDF is digitally signed. The downloaded copy will no longer have a valid signature. Keep the original file.",
     "xmpNotice": "This PDF also stores metadata in a second place (XMP). The downloaded file keeps only the fields above.",
     "fields": {
       "title": "Title",

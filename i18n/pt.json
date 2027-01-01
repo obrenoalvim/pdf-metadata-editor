@@ -14,6 +14,7 @@
   },
   "form": {
     "title": "Campos de Metadados",
+    "signatureNotice": "Este PDF tem assinatura digital. Na cópia baixada, a assinatura deixa de valer. Guarde o arquivo original.",
     "xmpNotice": "Este PDF também guarda metadados em outro lugar (XMP). O arquivo baixado fica só com os campos acima.",
     "fields": {
       "title": "Título",

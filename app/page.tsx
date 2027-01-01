@@ -25,6 +25,7 @@ export default function Home() {
   });
 
   const [hasXmp, setHasXmp] = useState(false);
+  const [hasSignature, setHasSignature] = useState(false);
 
   useEffect(() => {
     if ((navigator as Navigator & { connection?: { saveData?: boolean } }).connection?.saveData) {
@@ -57,13 +58,14 @@ export default function Home() {
 
       try {
         const buffer = await file.arrayBuffer();
-        const { hasXmp, ...meta } = await pdf.loadPdfAndExtractMeta(buffer);
+        const { hasXmp, hasSignature, ...meta } = await pdf.loadPdfAndExtractMeta(buffer);
         if (requestId !== fileRequestId.current) return;
 
         setPdfFile(file);
         setPdfBuffer(buffer);
         setMetadata(meta);
         setHasXmp(hasXmp);
+        setHasSignature(hasSignature);
       } catch (error) {
         if (requestId !== fileRequestId.current) return;
         if (error instanceof Error && error.message === 'ENCRYPTED') {
@@ -153,6 +155,7 @@ export default function Home() {
             onClear={handleClear}
             disabled={!pdfFile}
             hasXmp={hasXmp}
+            hasSignature={hasSignature}
           />
         </div>
       </main>
